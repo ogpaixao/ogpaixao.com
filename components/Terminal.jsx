@@ -5,10 +5,14 @@ import { languages } from '@/data/languages';
 import { projects } from '@/data/projects';
 import { site } from '@/data/site';
 import { now } from '@/data/now';
+import { skills, education, awards } from '@/data/cv';
 import { sfx } from '@/lib/sfx';
 
 const codes = languages.map((l) => l.code).join(', ');
 const PREFIX = 'lang --set '; // comando já digitado, esperando o argumento (editável: dá para apagar e usar outros comandos)
+const blocks = [['formacao.txt', education], ['premios.txt', awards], ['agora.txt', now]];
+// skills.json com cada lista numa linha só
+const skillsJson = `{\n${Object.entries(skills).map(([k, v]) => `  "${k}": ${JSON.stringify(v).replace(/,/g, ', ')}`).join(',\n')}\n}`;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Terminal em largura total: o prompt `lang --set` espera (cursor piscando) até o visitante escolher um idioma.
@@ -31,10 +35,11 @@ export default function Terminal() {
     const text = languages.find((l) => l.code === code).text;
     if (instant || reduced()) { setTyped(null); setShown(projects.length); return; }
     setTyped(0); setShown(0);
-    let n = 0;
+    const step = Math.max(1, Math.ceil(text.length / 180)); // textos longos são digitados mais rápido (cerca de 4 s no total)
+    let n = 0, t = 0;
     timer.current = setInterval(() => {
-      n += 1;
-      if (n % 3 === 0) sfx.note(Math.floor(Math.random() * 8));
+      n += step; t += 1;
+      if (t % 3 === 0) sfx.note(Math.floor(Math.random() * 8));
       if (n < text.length) { setTyped(n); return; }
       clearInterval(timer.current); setTyped(null);
       let k = 0;
@@ -93,10 +98,11 @@ export default function Terminal() {
       </div>
       <div className="term__body">
         <p className="term__line"><span className="term__ps">$</span> whoami</p>
-        <p className="term__out">{site.name}, {site.role}</p>
+        <p className="term__out">{site.name}, {site.role} | {site.focus}</p>
         {current && (
           <>
             <p className="term__line"><span className="term__ps">$</span> lang --set {current.code}</p>
+            {current.level && <p className="term__out">nível: {current.level}</p>}
             <p className="term__line"><span className="term__ps">$</span> cat sobre.txt</p>
             <p className="term__text" lang={current.code}>
               {typing ? current.text.slice(0, typed) : current.text}
@@ -109,18 +115,24 @@ export default function Terminal() {
           <>
             <p className="term__line"><span className="term__ps">$</span> ls projetos/</p>
             <div className="term__ls">
-              {projects.slice(0, shown).map((p, i) => (
-                <Link key={p.slug} href={`/${p.slug}/`} className="term__entry" onMouseEnter={() => sfx.note(i * 2)} onClick={() => sfx.click()}>
+              {projects.slice(0, shown).map((p, i) => { const Item = p.live ? 'a' : Link; return (
+                <Item key={p.slug} href={`/${p.slug}/`} className="term__entry" onMouseEnter={() => sfx.note(i * 2)} onClick={() => sfx.click()}>
                   <span className="term__perm">drwxr-xr-x</span>
                   <span className="term__name">{p.slug}/</span>
-                  <span className="term__desc">{p.status}. {p.summary}</span>
-                </Link>
-              ))}
+                  <span className="term__desc">{p.status}. {p.summary}{p.live ? ' [online]' : ''}</span>
+                </Item>
+              ); })}
             </div>
             {shown >= projects.length && (
               <>
-                <p className="term__line"><span className="term__ps">$</span> cat agora.txt</p>
-                <ul className="term__now">{now.map((n) => <li key={n}>- {n}</li>)}</ul>
+                {blocks.map(([file, items]) => (
+                  <div key={file}>
+                    <p className="term__line"><span className="term__ps">$</span> cat {file}</p>
+                    <ul className="term__now">{items.map((t) => <li key={t}>- {t}</li>)}</ul>
+                  </div>
+                ))}
+                <p className="term__line"><span className="term__ps">$</span> cat skills.json</p>
+                <pre className="term__json">{skillsJson}</pre>
               </>
             )}
           </>

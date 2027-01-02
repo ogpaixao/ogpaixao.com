@@ -95,7 +95,7 @@ export default function Hero() {
         <p className="hero__tl mono">{site.handle}:~$ echo <Greeting /></p>
         <div className="hero__bl">
           <p className="hero__name">Portfólio</p>
-          <p>{site.role}</p>
+          <p>{site.role}<br />{site.focus}</p>
         </div>
         <p className="hero__br">Role para baixo</p>
       </div>

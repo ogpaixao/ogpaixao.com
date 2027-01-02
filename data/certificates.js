@@ -1,10 +1,10 @@
-// TODO: preencha com seus cursos e certificados (os itens abaixo são só exemplos para mostrar o layout).
-// Cursos: hours é opcional. Certificados: url (link da credencial) é opcional. Se uma lista ficar vazia, ela some.
+// Cursos do currículo. year e hours são opcionais (se year ficar vazio, aparece "—").
 export const courses = [
-  { title: 'Nome do curso', provider: 'Plataforma ou instituição', year: '2026', hours: '40h' },
-  { title: 'Nome do curso', provider: 'Plataforma ou instituição', year: '2025', hours: '' },
+  { title: 'Hackers do Bem: Básico e Nivelamento', provider: 'SENAI', year: '', hours: '' },
+  { title: 'Engenharia de Dados', provider: 'Ada Tech + Santander', year: '', hours: '' },
+  { title: 'Python Básico', provider: 'Fundação Bradesco', year: '', hours: '' },
+  { title: 'Projetos de Sistemas de TI', provider: 'Fundação Bradesco', year: '', hours: '' },
 ];
-export const certificates = [
-  { title: 'Nome do certificado', issuer: 'Instituição emissora', year: '2026', url: '' },
-  { title: 'Nome do certificado', issuer: 'Instituição emissora', year: '2025', url: '' },
-];
+// TODO: adicione seus certificados (o currículo lista só os cursos). Com a lista vazia, ela some e o título vira só "Cursos".
+// Formato: { title: 'Nome', issuer: 'Instituição', year: '2026', url: 'link da credencial (opcional)' }
+export const certificates = [];

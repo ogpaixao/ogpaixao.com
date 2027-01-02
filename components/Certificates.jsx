@@ -8,7 +8,7 @@ function List({ cmd, items }) {
       <ul className="certs">
         {items.map((it, i) => (
           <li key={i} className="cert">
-            <span className="cert__year mono">{it.year}</span>
+            <span className="cert__year mono">{it.year || '—'}</span>
             <div>
               <h4 className="cert__title">{it.title}</h4>
               <p className="cert__issuer">{it.sub}</p>
@@ -28,7 +28,7 @@ export default function Certificates() {
   if (!courses.length && !certificates.length) return null;
   return (
     <section id="courses" className="section">
-      <h2 className="h2">Cursos e certificados</h2>
+      <h2 className="h2">{certificates.length ? 'Cursos e certificados' : 'Cursos'}</h2>
       <div className="lists">
         <List cmd="cursos" items={courses.map((c) => ({ ...c, sub: c.provider, meta: c.hours }))} />
         <List cmd="certificados" items={certificates.map((c) => ({ ...c, sub: c.issuer }))} />

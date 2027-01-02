@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { projects } from '@/data/projects';
 
 export const dynamicParams = false;
-export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
+// Projetos com live: true são o próprio app em /<slug>/, então o portfólio não gera página para eles.
+export const generateStaticParams = () => projects.filter((p) => !p.live).map((p) => ({ slug: p.slug }));
 
 const find = (slug) => projects.find((p) => p.slug === slug);
 
@@ -23,6 +24,14 @@ export default function Project({ params }) {
       <p className="lead">{p.summary}</p>
       {p.stack.length > 0 && (
         <ul className="tags">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+      )}
+      {p.repo && (
+        <p className="actions">
+          <a className="btn" href={`https://github.com/${p.repo}`} target="_blank" rel="noopener noreferrer">Ver código</a>
+        </p>
+      )}
+      {p.highlights?.length > 0 && (
+        <ul className="bullets">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
       )}
     </main>
   );

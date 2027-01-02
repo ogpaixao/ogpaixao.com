@@ -12,7 +12,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', displ
 export const metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | Portfólio`, template: `%s | ${site.name}` },
-  description: `${site.name}: ${site.role}.`,
+  description: `${site.name}: ${site.role}. ${site.focus}.`,
   openGraph: { type: 'website', title: `${site.name} | Portfólio`, url: '/' },
 };
 export const viewport = { themeColor: '#040a26' };
