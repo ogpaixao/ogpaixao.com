@@ -14,9 +14,9 @@ export const site = {
   location: 'São Paulo, SP',
   domain,
   url: `https://${domain}`,
-  email: 'guilhermefmp.gp@gmail.com',
+  email: 'guilhermefmp.gfmp@gmail.com',
   links: [
-    { label: 'GitHub', href: 'https://github.com/ogpaixao' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ogpaixao' },
+    { label: 'GitHub', icon: 'github', href: 'https://github.com/ogpaixao' },
+    { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/ogpaixao' },
   ],
 };

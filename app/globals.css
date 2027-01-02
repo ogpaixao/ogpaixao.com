@@ -210,3 +210,9 @@ a { color: #9db8ff; }
 .frame__bar span { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #5b78ff; }
 .frame__bar em { margin-left: 0.5rem; font-style: normal; }
 .frame__view { display: block; width: 100%; height: min(70vh, 640px); border: 0; background: #fff; }
+
+/* Ícones do GitHub e do LinkedIn */
+.links { gap: 1rem; }
+.social { display: inline-grid; place-items: center; width: 3.2rem; height: 3.2rem; border: 1px solid var(--line); border-radius: 50%; color: #fff; background: rgba(120, 160, 255, 0.08); transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s; }
+.social svg { width: 1.5rem; height: 1.5rem; }
+.social:hover, .social:focus-visible { border-color: #fff; box-shadow: 0 0 18px rgba(109, 151, 255, 0.6); transform: translateY(-2px); }
